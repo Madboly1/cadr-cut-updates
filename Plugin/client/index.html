@@ -2343,6 +2343,39 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   transform:translateY(-1px);
 }
 
+/* ======================= CADR STUDIO approved panel look (Dec 1 2026) ======================= */
+:root{
+  --bg:#0B0C0F;
+  --surface:#12141A;
+  --surface-hover:#161922;
+  --line:rgba(255,255,255,.07);
+  --line-hover:rgba(255,255,255,.14);
+}
+.tabs{display:block;padding:9px 11px 7px;background:var(--bg);border-bottom:none;position:sticky;top:0;z-index:5}
+.tabs-seg{display:flex;gap:4px;background:#101218;border:1px solid var(--line);border-radius:10px;padding:4px}
+.tab{flex:1;background:transparent;border:none;border-radius:7px;color:#9AA0A9;padding:7px 4px;font-size:11.5px;font-weight:500}
+.tab .ic{color:#9AA0A9}
+.tab:hover:not(.active){background:transparent;border-color:transparent;color:var(--text)}
+.tab:hover:not(.active) .ic{color:var(--text)}
+.tab.active{background:var(--surface-hover);border:none;color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.tab.active .ic{color:var(--accent)}
+.main{padding:11px 11px 110px}
+.tabpanel{gap:10px}
+.card{border-radius:11px;background:var(--surface);border-color:var(--line)}
+.card.pad,.card .pad{padding:11px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);border-radius:9px;box-shadow:none;font-size:12.5px;font-weight:800}
+.btn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover);box-shadow:none}
+.btn-row .btn{height:30px;font-size:11.5px;padding:0 8px}
+#removeStyledButton{background:transparent;border-color:transparent;color:var(--muted)}
+#removeStyledButton:hover:not(:disabled){background:transparent;border-color:transparent;color:var(--text)}
+#styleDeleteBtn{background:transparent;border-color:transparent;color:var(--muted)}
+#styleDeleteBtn:hover:not(:disabled){background:transparent;border-color:transparent;color:var(--danger)}
+.mogrt-dd-bar{gap:6px}
+.mogrt-dd-bar .btn.sm{white-space:nowrap;padding:6px 9px;font-size:11px}
+.mogrt-dd-bar{display:block;padding:10px}
+.mogrt-dd-bar .mogrt-dd-trigger{width:100%}
+.mogrt-dd-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mogrt-dd-actions .btn.sm{white-space:nowrap;padding:5px 9px;font-size:11px}
 </style>
 </head>
 <body>
@@ -2413,6 +2446,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
 <!-- ======================= TABS ======================= -->
 <div class="tabs">
+<div class="tabs-seg">
   <button id="tabCut" class="tab active" onclick="showTab('cut')">
     <svg class="ic"><use href="#i-cut"/></svg>
     <span data-i18n="tabCut">Auto Cut</span>
@@ -2425,6 +2459,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <svg class="ic"><use href="#i-style"/></svg>
     <span data-i18n="tabStyle">Style</span>
   </button>
+</div>
 </div>
 
 <!-- ======================= ONE-CLICK OTA UPDATE BANNER ======================= -->
@@ -2674,8 +2709,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
         </div>
         <span class="mogrt-dd-caret">▾</span>
       </button>
-      <button class="btn sm accent-outline" type="button" onclick="cadrStyleAdd()" data-i18n="addStyleBtn" title="Add .mogrt file from computer">+ إضافة .mogrt</button>
-      <button id="styleDeleteBtn" class="btn sm" type="button" onclick="cadrStyleDeleteActive()" data-i18n="delStyleBtn" title="Delete selected .mogrt from list" style="color:#f87171;border-color:rgba(248,113,113,.3)">🗑 حذف</button>
+      <div class="mogrt-dd-actions">
+        <button class="btn sm accent-outline" type="button" onclick="cadrStyleAdd()" data-i18n="addStyleBtn" title="Add .mogrt file from computer">+ إضافة .mogrt</button>
+        <button id="styleDeleteBtn" class="btn sm" type="button" onclick="cadrStyleDeleteActive()" data-i18n="delStyleBtn" title="Delete selected .mogrt from list">🗑 حذف</button>
+      </div>
     </div>
 
     <!-- Custom Dropdown Menu Panel (shows user MOGRTs with built-in visual preview) -->
